@@ -1,0 +1,30 @@
+========================================================================
+  KalanchAI (GEPIT) — Guia Rapido de Instalacao na Outra Maquina
+========================================================================
+
+1. Extraia este arquivo .zip para uma pasta no computador novo
+   (exemplo: C:\Projetos\gepit-bean-disease-ai).
+
+2. Certifique-se de ter Python 3.11+ instalado (ou instale o `uv`):
+   - Python: https://www.python.org/downloads/ (marque "Add Python to PATH")
+   - OU uv (instala o Python 3.11 automaticamente):
+     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+3. Abra o PowerShell dentro da pasta extraida e crie o ambiente virtual:
+
+   [Opcao A — Python padrao]
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install --upgrade pip
+   .\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+   [Opcao B — uv (mais rapido)]
+   uv venv --python 3.11 .venv
+   uv pip install --python .\.venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cpu
+   uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
+
+4. Rode o servidor KalanchAI:
+   .\.venv\Scripts\python.exe scripts\kalanchoe_app.py --host 127.0.0.1 --port 8000 --open-browser
+
+5. (Opcional) Verifique todos os testes:
+   .\.venv\Scripts\pytest.exe -v

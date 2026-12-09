@@ -1,0 +1,30 @@
+# Core Deep Learning and Computer Vision stack
+torch>=2.2.0
+torchvision>=0.17.0
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+Pillow>=10.0.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+tqdm>=4.65.0
+PyYAML>=6.0
+
+# ONNX export and runtime
+onnx>=1.15.0
+onnxscript>=0.1.0
+onnxruntime>=1.17.0
+
+# Optional dataset loaders (Hugging Face mirror and Kaggle fallback)
+datasets>=2.18.0
+kagglehub>=0.2.0
+
+# Kalanchoe AI catalog PDF parsing and interactive presentation web UI
+pypdf>=4.0.0
+fastapi>=0.110.0
+uvicorn>=0.28.0
+python-multipart>=0.0.9
+httpx>=0.27.0
+
+# Testing
+pytest>=7.4.0

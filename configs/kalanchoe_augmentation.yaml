@@ -1,0 +1,90 @@
+# Kalanchoe AI — Reproducible Color-Preserving Data Augmentation Configuration
+seed: 42
+dataset_dir: data/kalanchoe/dataset
+metadata_csv: data/kalanchoe/metadata.csv
+augmented_dir: data/kalanchoe/augmented
+qc_grid_path: outputs/kalanchoe/augmentation_qc_grid.png
+inspection_report_path: outputs/kalanchoe/dataset_inspection_report.json
+fixed_test_index_csv: outputs/kalanchoe/v4_flower_first/index.csv
+
+# Split ratios applied STRICTLY to original images BEFORE augmentation (zero data leakage)
+split:
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+
+# Class-aware augmentation factors (applied ONLY to training split originals!)
+# Helps balance underrepresented White, Pink/Magenta, and Yellow without duplicating originals
+augmentation_factors:
+  white: 6
+  pink_magenta: 4
+  yellow: 4
+  orange: 3
+  red: 2
+  mixed_colors: 5
+
+geometric:
+  rotation_deg: 28.0
+  hflip_prob: 0.50
+  vflip_prob: 0.25
+  crop_scale_min: 0.80
+  crop_scale_max: 1.00
+  translate_frac: 0.08
+  perspective_prob: 0.35
+  perspective_scale: 0.12
+  shear_deg: 7.0
+
+lighting_and_shading:
+  brightness_range: [0.86, 1.14]
+  contrast_range: [0.86, 1.14]
+  gamma_range: [0.88, 1.14]
+  exposure_stops_range: [-0.18, 0.18]
+  shadow_prob: 0.45
+  shadow_strength_range: [0.10, 0.26]
+  highlight_prob: 0.35
+  highlight_strength_range: [0.06, 0.18]
+
+# Strictly conservative color bounds per category to preserve true flower color identity!
+color_bounds:
+  white:
+    hue_deg_max: 1.5
+    sat_range: [0.94, 1.05]
+    temp_shift_max: 0.03
+    channel_jitter_max: 0.02
+  pink_magenta:
+    hue_deg_max: 3.5
+    sat_range: [0.90, 1.10]
+    temp_shift_max: 0.04
+    channel_jitter_max: 0.03
+  yellow:
+    hue_deg_max: 3.0
+    sat_range: [0.90, 1.10]
+    temp_shift_max: 0.04
+    channel_jitter_max: 0.03
+  orange:
+    hue_deg_max: 3.0
+    sat_range: [0.90, 1.10]
+    temp_shift_max: 0.04
+    channel_jitter_max: 0.03
+  red:
+    hue_deg_max: 3.0
+    sat_range: [0.90, 1.10]
+    temp_shift_max: 0.04
+    channel_jitter_max: 0.03
+  mixed_colors:
+    hue_deg_max: 2.0
+    sat_range: [0.92, 1.06]
+    temp_shift_max: 0.03
+    channel_jitter_max: 0.02
+
+image_quality:
+  gaussian_noise_prob: 0.45
+  gaussian_noise_sigma_range: [2.0, 5.5]
+  blur_prob: 0.35
+  blur_radius_range: [0.35, 0.85]
+  jpeg_prob: 0.50
+  jpeg_quality_range: [66, 90]
+  sharpness_prob: 0.40
+  sharpness_range: [0.80, 1.28]
+  downscale_prob: 0.30
+  downscale_factor_range: [0.74, 0.92]

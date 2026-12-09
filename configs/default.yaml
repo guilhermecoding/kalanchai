@@ -1,0 +1,70 @@
+# Default reproducible experiment configuration for GEPIT Bean Disease AI
+project_name: "gepit-bean-disease-ai"
+
+# Dataset source options:
+# - "ibean_official": Official Makerere AI Lab iBean splits (GCS ZIPs -> Hugging Face AI-Lab-Makerere/beans fallback)
+# - "huggingface": Hugging Face AI-Lab-Makerere/beans (official 1,034 / 133 / 128 splits)
+# - "kaggle": Kaggle mirror therealoise/bean-disease-dataset (legacy fallback)
+# - "local": Use existing directory pointed by data_root
+dataset_source: "ibean_official"
+data_root: null
+data_dir: "data/ibean"
+out_dir: "outputs/mobilenetv3_small"
+checkpoint_dir: "checkpoints"
+seed: 42
+
+# Input preprocessing
+img_size: 224
+# "direct": Resize((img_size, img_size)) preserves 100% of leaf margins on square iBean images
+# "center_crop": Resize(resize_eval) + CenterCrop(img_size) (legacy ImageNet convention)
+eval_resize_mode: "direct"
+resize_eval: 256
+rotation_degrees: 20.0
+crop_scale_min: 0.70
+crop_scale_max: 1.00
+color_jitter_brightness: 0.25
+color_jitter_contrast: 0.25
+color_jitter_saturation: 0.20
+color_jitter_hue: 0.02
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+
+# Data integrity and splitting (split ratios used only if dataset has no predefined splits)
+val_frac: 0.15
+test_frac: 0.15
+drop_cross_split_dupes: true
+check_near_duplicates: true
+dhash_threshold: 4
+
+# Model architecture
+# Supported: mobilenet_v3_small, mobilenet_v3_large, efficientnet_b0, resnet18, convnext_tiny
+arch: "mobilenet_v3_small"
+pretrained: true
+dropout: 0.2
+freeze_backbone_epochs: 0
+
+# Training hyperparameters
+batch_size: 32
+num_workers: null
+epochs: 30
+warmup_epochs: 2
+lr_backbone: 0.0003
+lr_head: 0.003
+weight_decay: 0.0001
+label_smoothing: 0.1
+grad_clip_norm: 1.0
+patience: 8
+use_amp: true
+use_class_weights: false
+
+# Optional subset caps (leave null for full dataset; set integers for fast smoke tests)
+max_train_samples: null
+max_val_samples: null
+max_test_samples: null
+
+# Evaluation & deployment
+# Keep tta=false by default so test metrics match single-view ONNX export
+tta: false
+auto_select_tta: false
+onnx_opset: 18
+onnx_filename: "mobilenetv3_small_beans.onnx"

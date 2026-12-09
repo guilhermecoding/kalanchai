@@ -1,0 +1,1 @@
+"""Kalanchoe AI FastAPI application."""

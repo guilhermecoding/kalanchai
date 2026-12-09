@@ -1,0 +1,47 @@
+# Kalanchoe AI experimental prototype configuration (isolated from iBean)
+project_name: "kalanchoe-ai-prototype"
+mapping_path: "configs/kalanchoe_mapping.json"
+
+data_root: "data/kalanchoe/dataset"
+metadata_csv: "data/kalanchoe/metadata.csv"
+staging_dir: "data/kalanchoe/staging"
+out_dir: "outputs/kalanchoe"
+checkpoint_dir: "checkpoints/kalanchoe"
+seed: 42
+
+# Architecture: Hybrid Color-Aware MobileNetV3-Small (576-D CNN + 32-D CIELAB/HSV color branch)
+arch: "color_aware_mobilenet_v3_small"
+pretrained: true
+dropout: 0.25
+img_size: 224
+eval_resize_mode: "direct"
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+
+# Color-preserving augmentation (minimal hue/saturation distortion so pastel pink & white stay distinct)
+rotation_degrees: 25.0
+crop_scale_min: 0.72
+crop_scale_max: 1.00
+color_jitter_brightness: 0.14
+color_jitter_contrast: 0.14
+color_jitter_saturation: 0.08
+color_jitter_hue: 0.005
+
+# Two-stage transfer learning schedule (linear probe -> full fine-tune)
+batch_size: 16
+epochs: 30
+freeze_backbone_epochs: 5
+warmup_epochs: 2
+lr_backbone: 0.0002
+lr_head: 0.003
+weight_decay: 0.0002
+label_smoothing: 0.0
+grad_clip_norm: 1.0
+patience: 9
+use_amp: true
+use_class_weights: true
+
+# Splitting
+val_frac: 0.18
+test_frac: 0.18
+min_samples_per_class_for_reliable_eval: 6

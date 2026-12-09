@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "platform_name": "KalanchAI",
+  "disclaimer": "KalanchAI experimental proxy mapping for GEPIT computer vision and optical inspection validation. Flower colors are artificial visual proxies and do NOT represent biological equivalence or real bean plant pathology.",
+  "thresholds": {
+    "min_confidence": 0.45,
+    "multilabel_default_threshold": 0.48,
+    "max_normalized_entropy": 0.80,
+    "min_ood_cosine_similarity": 0.35,
+    "min_image_dim": 64
+  },
+  "classes": {
+    "pink_magenta": {
+      "flower_color_label": "Pink / Magenta",
+      "simulated_condition": "Healthy plant",
+      "display_label": "Healthy",
+      "short_explanation": "Vibrant pink/magenta floral pattern mapped to the simulated Healthy baseline state in this experimental GEPIT prototype.",
+      "always_uncertain": false,
+      "ui_color": {
+        "primary": "#E11D74",
+        "soft_bg": "#FDF2F8",
+        "border": "#F9A8D4",
+        "text": "#9D174D"
+      }
+    },
+    "yellow": {
+      "flower_color_label": "Yellow",
+      "simulated_condition": "Early chlorosis",
+      "display_label": "Early Stress",
+      "short_explanation": "Yellow floral pattern mapped to the simulated Early Stress (early chlorosis) experimental category.",
+      "always_uncertain": false,
+      "ui_color": {
+        "primary": "#EAB308",
+        "soft_bg": "#FEFCE8",
+        "border": "#FDE047",
+        "text": "#854D0E"
+      }
+    },
+    "orange": {
+      "flower_color_label": "Orange",
+      "simulated_condition": "Moderate visual damage",
+      "display_label": "Moderate Stress",
+      "short_explanation": "Orange floral pattern mapped to the simulated Moderate Stress (moderate visual damage) experimental category.",
+      "always_uncertain": false,
+      "ui_color": {
+        "primary": "#F97316",
+        "soft_bg": "#FFF7ED",
+        "border": "#FDBA74",
+        "text": "#9A3412"
+      }
+    },
+    "red": {
+      "flower_color_label": "Red",
+      "simulated_condition": "Advanced tissue damage",
+      "display_label": "Severe Stress",
+      "short_explanation": "Red/scarlet floral pattern mapped to the simulated Severe Stress (advanced tissue damage) experimental category.",
+      "always_uncertain": false,
+      "ui_color": {
+        "primary": "#DC2626",
+        "soft_bg": "#FEF2F2",
+        "border": "#FCA5A5",
+        "text": "#991B1B"
+      }
+    },
+    "white": {
+      "flower_color_label": "White",
+      "simulated_condition": "Unclassified / insufficient visual evidence",
+      "display_label": "Uncertain",
+      "short_explanation": "White Kalanchoe flowers are recognized as a distinct visual category and explicitly mapped to the auxiliary Uncertain state rather than Healthy or Stressed.",
+      "always_uncertain": true,
+      "ui_color": {
+        "primary": "#64748B",
+        "soft_bg": "#F8FAFC",
+        "border": "#CBD5E1",
+        "text": "#334155"
+      }
+    }
+  },
+  "mixed_colors_style": {
+    "flower_color_label": "Mixed Colors",
+    "simulated_condition": "Multiple simulated visual states present",
+    "display_label": "Mixed Colors",
+    "short_explanation": "Multiple Kalanchoe flower color categories were independently detected in the same photograph. Review each individual category card below.",
+    "ui_color": {
+      "primary": "#0F766E",
+      "soft_bg": "#F0FDFA",
+      "border": "#5EEAD4",
+      "text": "#115E59"
+    }
+  },
+  "unsupported_fallback": {
+    "flower_color_label": "Unsupported / Non-Kalanchoe",
+    "simulated_condition": "Unclassified / insufficient visual evidence",
+    "display_label": "Uncertain",
+    "short_explanation": "The uploaded image does not sufficiently match the supported Kalanchoe blossfeldiana flower categories or exhibits low model certainty. Please verify the specimen manually.",
+    "ui_color": {
+      "primary": "#64748B",
+      "soft_bg": "#F8FAFC",
+      "border": "#CBD5E1",
+      "text": "#334155"
+    }
+  }
+}
